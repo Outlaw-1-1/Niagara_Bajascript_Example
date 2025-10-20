@@ -1,0 +1,179 @@
+/* ../css/rtu.css — full */
+
+:root{
+    --brand:#0057a3; --brand-700:#073a6a;
+    --ink:#111214; --muted:#6a7480;
+    --bg:#f4f6f8; --panel:#ffffff; --line:#e2e6ea;
+    --ok:#18b26b; --warn:#f5a524; --bad:#c62828;
+    --radius:14px; --shadow:0 8px 18px rgba(0,0,0,.07);
+    --gap:16px;
+}
+
+.dark{
+    --bg:linear-gradient(180deg,#0c1220 0%, #0b1020 100%);
+    --panel:#0f1726; --line:#1f2740;
+    --ink:#e9eef6; --muted:#9fb0c7;
+    --shadow:0 10px 24px rgba(0,0,0,.45);
+    color: white;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,Roboto,Arial}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{margin:0 0 8px}
+
+/* Topbar */
+.topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px var(--gap);
+    position:sticky;top:0;z-index:10;
+    backdrop-filter:saturate(1.2) blur(6px);
+    background:rgba(255,255,255,.92);
+    border-bottom:1px solid var(--line)
+}
+.dark .topbar{background:rgba(12,18,32,.92)}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{height:auto;width:120px}
+.title{font-weight:800;color:var(--brand);font-size:20px}
+.themeBtn{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink);
+    height:36px;padding:0 12px;border-radius:999px;cursor:pointer
+}
+.themeBtn .dot{width:8px;height:8px;border-radius:999px;background:var(--brand)}
+
+/* Layout */
+.wrap{max-width:1200px;margin:auto;padding:var(--gap)}
+.card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:var(--gap);
+    margin:var(--gap) 0;
+}
+
+/* Banner */
+.banner-grid{
+    display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center
+}
+.dot{width:10px;height:10px;border-radius:999px;background:var(--muted)}
+.dot.on{background:var(--ok)}
+.mode{font-weight:800;font-size:18px}
+.statusTxt{color:var(--muted);font-weight:500}
+
+/* Grids */
+.grid{display:grid;gap:var(--gap);margin-top:var(--gap)}
+.top-grid{grid-template-columns:2fr 1fr}
+.bottom-grid{grid-template-columns:1fr 2fr}
+
+/* Overview visual */
+.unit-vis{margin-top:8px}
+.rtu-duct{width:100%;height:auto;display:block}
+
+/* Thermostat */
+.thermo-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.thermo-center .display{margin:8px 0}
+.big{font:700 40px/1 system-ui}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.sub{color:var(--muted);font-weight:600}
+.thermo-btns{display:flex;gap:16px;margin-top:14px}
+.btn-tactile{
+    font-size:1.6rem;width:56px;height:56px;border-radius:50%;
+    border:2px solid var(--line);background:var(--panel);
+    box-shadow:0 3px 0 var(--line), 0 3px 6px rgba(0,0,0,.15);
+    cursor:pointer;transition:all .12s ease
+}
+.btn-tactile:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--line), 0 6px 12px rgba(0,0,0,.18)}
+.btn-tactile:active{transform:translateY(1px);box-shadow:inset 0 3px 6px rgba(0,0,0,.3)}
+.dark .btn-tactile{background:#121a2c;border-color:#24304d;box-shadow:0 3px 0 #24304d, 0 3px 6px rgba(0,0,0,.5)}
+
+/* Quick Stats (vertical list; centered middle values) */
+.stats{display:block}
+.rowline{
+    display:grid;
+    grid-template-columns: 1fr var(--value-col, 96px) auto;
+    align-items:center;
+    gap:12px;
+    padding:8px 0;
+    border-bottom:1px solid var(--line)
+}
+.stats .display:last-child{border-bottom:none}
+.stats .sub{font-weight:600}
+.value{justify-self:center;text-align:center}
+.lamp{width:14px;height:14px;border-radius:50%;background:var(--muted);margin-left:auto}
+.lamp.on{background:var(--ok)}
+.lamp.override{background: #4c2faf
+}
+
+/* Controls */
+.stage-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:16px;
+}
+.stage-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel);display:flex;flex-direction:column;gap:10px}
+.stage-head{
+    display:grid;
+    grid-template-columns: 1fr var(--value-col, 96px) auto; /* label | value | lamp */
+    align-items:center;
+    gap:12px;
+}
+
+.stage-head [data-sts]{
+    justify-self:center;     /* centers the middle span in its cell */
+    text-align:center;
+}
+.stage-name{font-weight:600}
+.led-dot{width:12px;height:12px;border-radius:50%;background:var(--muted)}
+.led-dot.on{background:var(--ok)}
+.btn-group.tasty{display:flex;gap:8px}
+.btn-pill{
+    flex:1;min-width:0;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:10px 12px;
+    font:700 13px/1 system-ui;
+    cursor:pointer;
+    background:linear-gradient(#ffffff,#f5f8fb);
+    box-shadow:inset 0 -1px 0 rgba(0,0,0,.04);
+    transition:transform .06s ease, box-shadow .12s ease, border-color .12s ease, background .12s ease
+}
+.dark .btn-pill{background:linear-gradient(#121a2c,#0f1726)}
+.btn-pill:hover{border-color:var(--brand);box-shadow:0 2px 10px rgba(0,0,0,.06), inset 0 -1px 0 rgba(0,0,0,.04)}
+.btn-pill:active{transform:translateY(1px)}
+.btn-pill.on{--accent:#18b26b}
+.btn-pill.off{--accent:#c62828}
+.btn-pill.auto{--accent:#0057a3}
+.btn-pill::before{
+    content:'';display:inline-block;width:8px;height:8px;border-radius:50%;
+    background:var(--accent);margin-right:6px;vertical-align:middle
+}
+
+.overview-wrap {
+    display: flex;
+    align-items: flex-start;  /* align to top */
+    gap: 20px;                /* spacing between image and text */
+}
+
+.unit-vis img {
+    max-width: 280px;         /* control image size */
+    height: auto;
+    display: block;
+}
+
+.unit-specs {
+    flex: 1;                  /* take the rest of the space */
+}
+
+/* Footer */
+.foot{text-align:center;padding:var(--gap);color:var(--muted)}
+
+/* Focus */
+:where(button):focus-visible{outline:2px solid var(--brand);outline-offset:2px;box-shadow:0 0 0 4px rgba(0,87,163,.18)}
+
+/* Responsive */
+@media (max-width:1100px){
+    .top-grid,.bottom-grid{grid-template-columns:1fr}
+}

@@ -1,0 +1,48 @@
+INFO [nre] Launching Niagara Runtime Environment
+INFO [10:26:39 16-Sep-25 CDT][nre] Booting
+INFO [10:26:44 16-Sep-25 CDT][sys] Logging initialized
+INFO [10:26:49 16-Sep-25 CDT][sys.registry] Out-of-date: Missing "/home/niagara/registry/registry.chk"
+INFO [10:26:49 16-Sep-25 CDT][sys.registry] Rebuilding registry...
+INFO [10:26:54 16-Sep-25 CDT][sys.registry] Loaded [135ms]
+INFO [10:26:54 16-Sep-25 CDT][sys.registry] Rebuilt: 3278 types [5047ms]
+INFO [10:26:54 16-Sep-25 CDT][sys] Registry has changed. Modules will be checked for additional permissions on load.
+INFO [10:26:55 16-Sep-25 CDT][crypto] loading module signature registry...
+INFO [10:26:55 16-Sep-25 CDT][crypto] module signature registry up-to-date
+INFO [10:26:55 16-Sep-25 CDT][crypto] module signature registry loading complete (257 ms)
+INFO [10:26:57 16-Sep-25 CDT][sys] Niagara runtime booted ("/opt/niagara") on Lyx-LSM6-6001-0925-0001 (21442ms)
+INFO [10:26:57 16-Sep-25 CDT][sys] Loading "/home/niagara/stations/The_634/config.bog"...
+INFO [10:27:05 16-Sep-25 CDT][sys] Loaded (7870ms)
+INFO [10:27:07 16-Sep-25 CDT][sys] Additional permission found for module <file:/opt/niagara/modules/platOnyxx-rt.jar>:
+Type: LOAD_LIBRARIES
+ Purpose: This module needs to load the libplatonyxx.so native library to function.
+ Parameters: [ Libraries: platonyxx ]
+ Risk Level: SEVERE
+INFO [10:27:08 16-Sep-25 CDT][alarm.database] Created
+INFO [10:27:13 16-Sep-25 CDT][history.db] Starting async warmup of history config index...
+INFO [10:27:13 16-Sep-25 CDT][history.db] Async history config index warmup completed in 10 ms.
+INFO [10:27:14 16-Sep-25 CDT][sys] Services Initialized (6640ms)
+INFO [10:27:14 16-Sep-25 CDT][sys.mixin] Updated [30ms]
+INFO [10:27:16 16-Sep-25 CDT][tagdictionary] Niagara tagdictionary is out of date or has been modified.
+INFO [10:27:16 16-Sep-25 CDT][tagdictionary] Niagara tagdictionary has been reloaded.
+INFO [10:27:16 16-Sep-25 CDT][sys.mixin] Updated [10ms]
+INFO [10:27:16 16-Sep-25 CDT][sys.mixin] Updated [10ms]
+INFO [10:27:16 16-Sep-25 CDT][sys.mixin] Updated [0ms]
+WARNING [10:27:17 16-Sep-25 CDT][web] Using default TLS server certificate 'default' is not recommended. Generate a certificate specifically for this installation and sign it with a proper CA.
+INFO [10:27:23 16-Sep-25 CDT][web] Jetty web server started on HTTPS port 443
+WARNING [10:27:24 16-Sep-25 CDT][fox] Using default TLS server certificate 'default' is not recommended. Generate a certificate specifically for this installation and sign it with a proper CA.
+INFO [10:27:25 16-Sep-25 CDT][sys] Niagara Runtime Environment: 4.13.3.48
+INFO [10:27:25 16-Sep-25 CDT][sys] *** Station Started (10410ms) [49196ms total] ***
+INFO [10:27:27 16-Sep-25 CDT][fox] FOXS server started on port [4911]
+INFO [10:28:23 16-Sep-25 CDT][fox] Opened: 48d48da763619b6091987fc6857b19ce52c5d9d90be43ef7f315383776c758d9 <- 7fb042eb4f8422eb45a1d2aa82d7bce1ad3785375c9b80405d5f1fb6a4031296 :: Workbench @ LS-LT-CW-3LL3.lynxspring.local
+INFO [10:33:01 16-Sep-25 CDT][console] Quit
+INFO [10:33:01 16-Sep-25 CDT][sys] Saving station...
+INFO [10:33:02 16-Sep-25 CDT][sys] Saved /home/niagara/stations/The_634/config.bog (1400ms)
+INFO [10:33:02 16-Sep-25 CDT][fox] Closed: 48d48da763619b6091987fc6857b19ce52c5d9d90be43ef7f315383776c758d9 <- 7fb042eb4f8422eb45a1d2aa82d7bce1ad3785375c9b80405d5f1fb6a4031296 :: Workbench @ LS-LT-CW-3LL3.lynxspring.local
+INFO [10:33:03 16-Sep-25 CDT][sys] Station stopped
+INFO [10:33:05 16-Sep-25 CDT][fox] Service stopped
+INFO [10:33:05 16-Sep-25 CDT][fox] FOXS server stopped on port [4911]
+INFO [10:33:05 16-Sep-25 CDT][web] Jetty stopped
+INFO [10:33:07 16-Sep-25 CDT][sys] Services stopped
+INFO [10:33:07 16-Sep-25 CDT][sys] *** Station shutdown ***
+
+

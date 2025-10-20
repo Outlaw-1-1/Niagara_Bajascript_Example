@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!-- @noSnoop -->
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RTU Dashboard</title>
+    <link rel="stylesheet" href="../css/rtu.css" />
+    <script src="/requirejs/config.js"></script>
+    <script src="/module/js/com/tridium/js/ext/require/require.min.js"></script>
+    <script src="../js/theme.js" defer></script>
+    <script src="../js/rtu.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <img id="logo" src="../images/LYNXLOGO.svg" alt="Lynxspring Logo" class="logo" />
+        <span class="title">RTU-01 Dashboard</span>
+    </div>
+    <button id="themeToggle" class="themeBtn" aria-label="Toggle dark mode">
+        <span id="themeLabel">Dark Mode</span>
+    </button>
+</header>
+
+<main class="wrap">
+    <section class="card banner-grid" aria-live="polite">
+        <div class="dot" id="overallDot"></div>
+        <div class="mode" id="overallMode">Mode: —</div>
+        <div class="statusTxt" id="overallInfo">Waiting for data…</div>
+    </section>
+
+    <section class="grid top-grid">
+        <section class="card" aria-labelledby="overview-title">
+            <h2 id="overview-title">RTU-01 Status Overview</h2>
+
+            <div class="overview-wrap">
+                <div class="unit-vis">
+                    <img src="../images/precedent.png" alt="Trane Precedent RTU">
+                </div>
+
+                <div class="unit-specs">
+                    <h1>10 Ton Trane Precedent</h1>
+                    <p><strong>Nominal size:</strong> 10 ton cooling (≈ 120 MBh)</p>
+                    <p><strong>Configuration options:</strong> Gas/electric, heat pump</p>
+                    <p><strong>Cooling control:</strong> Variable speed</p>
+                    <p><strong>Indoor fan drive:</strong> Multispeed direct drive</p>
+                    <p><strong>Filters:</strong> Standard 2-inch (factory) for 6–10 ton units</p>
+                    <p><strong>Weight (net):</strong> ~940 lb (gas/electric)</p>
+                    <p><strong>Weight (shipping):</strong> ~1,149 lb (gas/electric)</p>
+                </div>
+            </div>
+        </section>
+        <section class="card thermo-card" aria-labelledby="thermo-title">
+            <h2 id="thermo-title">Thermostat</h2>
+            <div class="thermo-center">
+                <div class="display">
+                    <div class="sub">Space Temp</div>
+                    <div data-display="true" data-point="SpaceTemp" class="big mono" id="thermoSpace">--</div>
+                </div>
+                <div class="display">
+                    <div class="sub">Setpoint</div>
+                    <div data-display="true" data-point="Space_Stpt" class="big mono" id="thermoSp">--</div>
+                </div>
+                <div class="thermo-btns">
+                    <button data-darkable="yes" data-dir="-" data-point="Space_Stpt" data-datatype="number" id="spDec" class="btn-tactile" aria-label="Decrease Setpoint">−</button>
+                    <button data-darkable="yes" data-dir="+" data-point="Space_Stpt" data-datatype="number" id="spInc" class="btn-tactile" aria-label="Increase Setpoint">+</button>
+                </div>
+            </div>
+        </section>
+    </section>
+    <section class="grid bottom-grid">
+        <!-- Quick Stats -->
+        <section class="card" aria-labelledby="stats-title">
+            <h2 id="stats-title">Quick Stats</h2>
+            <div class="stats">
+                <div class="display rowline">
+                    <span class="sub">Supply Fan</span>
+                    <span data-display="true" data-point="SupFan_SS" class="value mono" id="value-SupFan_SS">--</span>
+                    <span data-point="SupFan_SS"  class="lamp" id="lamp-SupFan_SS"></span>
+                </div>
+                <div class="display rowline">
+                    <span class="sub">Cooling Stage 1</span>
+                    <span data-display="true" data-point="Cool01_SS" class="value mono" id="value-Cool01_SS">--</span>
+                    <span data-point="Cool01_SS" class="lamp" id="lamp-Cool01_SS"></span>
+                </div>
+                <div class="display rowline">
+                    <span class="sub">Cooling Stage 2</span>
+                    <span data-display="true" data-point="Cool02_SS" class="value mono" id="value-Cool02_SS">--</span>
+                    <span data-point="Cool02_SS" class="lamp" id="lamp-Cool02_SS"></span>
+                </div>
+                <div class="display rowline">
+                    <span class="sub">Heating Stage 1</span>
+                    <span data-display="true" data-point="Heat01_SS" class="value mono" id="value-Heat01_SS">--</span>
+                    <span data-point="Heat01_SS" class="lamp" id="lamp-Heat01_SS"></span>
+                </div>
+                <div class="display rowline">
+                    <span class="sub">Heating Stage 2</span>
+                    <span data-display="true" data-point="Heat02_SS" class="value mono" id="value-Heat02_SS">--</span>
+                    <span data-point="Heat02_SS" class="lamp" id="lamp-Heat02_SS"></span>
+                </div>
+                <div class="display rowline">
+                    <span class="sub">Safety In</span>
+                    <span class="value mono" id="value-Safety_In">--</span>
+                    <span></span>
+                </div>
+                <div class="display rowline">
+                    <span class="sub">Safety Out</span>
+                    <span class="value mono" id="value-Safety_Out">--</span>
+                    <span></span>
+                </div>
+                <div class="display rowline">
+                    <span class="sub">Enabled</span>
+                    <span class="value mono" id="value-Enabled">--</span>
+                    <span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Controls -->
+        <section class="card" aria-labelledby="controls-title">
+            <h2 id="controls-title">Controls</h2>
+            <div class="stage-grid">
+                <div class="stage-item">
+                    <div class="stage-head">
+                        <span class="stage-name">RTU Enable</span>
+                        <span data-sts="true" data-point="Enabled" class="">--</span>
+                        <span data-point="Enabled" class="led-dot" id="lamp-Enabled"></span>
+                    </div>
+                    <div class="btn-group tasty">
+                        <button data-darkable="yes" data-invoke="active" id="Enabled" class="btn-pill on">On</button>
+                        <button data-darkable="yes" data-invoke="inactive" id="Enabled" class="btn-pill off">Off</button>
+                        <button data-darkable="yes" data-invoke="auto" id="Enabled" class="btn-pill auto">Auto</button>
+                    </div>
+                </div>
+
+                <div class="stage-item">
+                    <div class="stage-head">
+                        <span class="stage-name">Supply Fan</span>
+                        <span data-sts="true" data-point="SupFan_SS" style="justify-content: center">--</span>
+                        <span data-point="SupFan_SS" class="led-dot" id="lamp-SupFan_SS"></span>
+                    </div>
+                    <div class="btn-group tasty">
+                        <button data-darkable="yes" data-invoke="active" id="SupFan_SS" class="btn-pill on">On</button>
+                        <button data-darkable="yes" data-invoke="inactive" id="SupFan_SS" class="btn-pill off">Off</button>
+                        <button data-darkable="yes" data-invoke="auto" id="SupFan_SS" class="btn-pill auto">Auto</button>
+                    </div>
+                </div>
+
+                <div class="stage-item">
+                    <div class="stage-head">
+                        <span class="stage-name">Cool Stage 1</span>
+                        <span data-sts="true" data-point="Cool01_SS" class="">--</span>
+                        <span data-point="Cool01_SS" class="led-dot" id="lamp-Cool01_SS"></span>
+                    </div>
+                    <div class="btn-group tasty">
+                        <button data-darkable="yes" data-invoke="active" id="Cool01_SS" class="btn-pill on">On</button>
+                        <button data-darkable="yes" data-invoke="inactive" id="Cool01_SS" class="btn-pill off">Off</button>
+                        <button data-darkable="yes" data-invoke="auto" id="Cool01_SS" class="btn-pill auto">Auto</button>
+                    </div>
+                </div>
+
+                <div class="stage-item">
+                    <div class="stage-head">
+                        <span class="stage-name">Cool Stage 2</span>
+                        <span data-sts="true" data-point="Cool02_SS" class="">--</span>
+                        <span data-point="Cool02_SS" class="led-dot" id="lamp-Cool02_SS"></span>
+                    </div>
+                    <div class="btn-group tasty">
+                        <button data-darkable="yes" data-invoke="active" id="Cool02_SS" class="btn-pill on">On</button>
+                        <button data-darkable="yes" data-invoke="inactive" id="Cool02_SS" class="btn-pill off">Off</button>
+                        <button data-darkable="yes" data-invoke="auto" id="Cool02_SS" class="btn-pill auto">Auto</button>
+                    </div>
+                </div>
+
+                <div class="stage-item">
+                    <div class="stage-head">
+                        <span class="stage-name">Heat Stage 1</span>
+                        <span data-sts="true" data-point="Heat01_SS" class="">--</span>
+                        <span data-point="Heat01_SS" class="led-dot" id="lamp-Heat01_SS"></span>
+                    </div>
+                    <div class="btn-group tasty">
+                        <button data-darkable="yes" data-invoke="active" id="Heat01_SS" class="btn-pill on">On</button>
+                        <button data-darkable="yes" data-invoke="inactive" id="Heat01_SS" class="btn-pill off">Off</button>
+                        <button data-darkable="yes" data-invoke="auto" id="Heat01_SS" class="btn-pill auto">Auto</button>
+                    </div>
+                </div>
+
+                <div class="stage-item">
+                    <div class="stage-head">
+                        <span class="stage-name">Heat Stage 2</span>
+                        <span data-sts="true" data-point="Heat02_SS" class="">--</span>
+                        <span data-point="Heat02_SS" class="led-dot" id="lamp-Heat02_SS"></span>
+                    </div>
+                    <div class="btn-group tasty">
+                        <button data-darkable="yes" data-invoke="active" id="Heat02_SS" class="btn-pill on">On</button>
+                        <button data-darkable="yes" data-invoke="inactive" id="Heat02_SS" class="btn-pill off">Off</button>
+                        <button data-darkable="yes" data-invoke="auto" id="Heat02_SS" class="btn-pill auto">Auto</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+</main>
+
+<footer class="foot">
+    <p>&copy; <span id="year"></span> RTU Dashboard</p>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
